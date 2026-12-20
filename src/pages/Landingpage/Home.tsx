@@ -155,14 +155,14 @@ const Home: React.FC = () => {
                         ))}
                     </div>
                 </div>
-                {/* Slider Dekstop*/}
-                <div className="hidden md:flex container overflow-hidden rounded-3xl min-h-[600px] justify-center items-center ">
-                    <div className="container pb-8">
+                {/* Slider Desktop */}
+                <div className="hidden lg:block mt-4">
+                    <div className="mx-auto w-full max-w-7xl px-4 sm:px-6">
                         <Slider {...sliderSettings}>
                             {slider.map((data) => (
                             <div key={data.id}>
                                 <div
-                                className="grid h-[500px] rounded-md mx-10 my-10 grid-cols-2"
+                                className="grid h-[460px] xl:h-[500px] rounded-2xl mx-2 my-4 xl:mx-4 xl:my-6 grid-cols-2 overflow-hidden"
                                 style={{
                                     backgroundImage: `url(${data.background || ""})`,
                                     backgroundSize: "cover",
@@ -170,27 +170,27 @@ const Home: React.FC = () => {
                                 }}
                                 >
                                 {/* Text Content */}
-                                <div className="flex relative flex-col justify-center z-10 gap-4 order-2 ml-16 py-20 text-center">
-                                    <h1 className="font-pacifico pt-12 pl-10 text-white text-4xl translate-y-4">
+                                <div className="flex relative flex-col justify-center items-center z-10 gap-3 px-6 py-10 text-center">
+                                    <h1 className="font-pacifico text-xl xl:text-3xl text-white">
                                     {data.subtitle}
                                     </h1>
-                                    <h1 className="uppercase font-pangolin font-bold text-5xl xl:text-[130px] sm:text-[80px] text-slate-100 tracking-widest">
+                                    <h1 className="uppercase font-pangolin font-bold text-5xl xl:text-6xl 2xl:text-[100px] text-slate-100 tracking-wider">
                                     {data.title}
                                     </h1>
-                                    <h1 className="text-right font-pangolin text-3xl text-gray-300 -translate-y-5">
+                                    <h1 className="font-pangolin text-xl xl:text-3xl text-gray-300">
                                     {data.title2}
                                     </h1>
-                                    <button className="text-base font-semibold font-sans h-[45px] w-[130px] rounded-3xl bg-transparent border-2 border-white/50 backdrop-blur-[20px] shadow-[0_0_30px_rgba(0,0,0,0.5)] hover:text-brandblue dark:border-white text-white">
+                                    <button className="text-sm xl:text-base font-semibold font-sans h-[42px] xl:h-[45px] px-6 rounded-3xl bg-transparent border-2 border-white/50 backdrop-blur-[20px] shadow-[0_0_30px_rgba(0,0,0,0.5)] hover:text-brandblue dark:border-white text-white">
                                     Shop Now
                                     </button>
                                 </div>
 
                                 {/* Image Content */}
-                                <div className="flex justify-center items-center my-10 order-2 relative">
+                                <div className="flex justify-center items-center relative min-w-0">
                                     <img
                                     src={data.img}
                                     alt="Slider Image"
-                                    className="w-[330px] h-[320px] scale-110 object-contain mx-auto drop-shadow-[-8px_4px_6px_rgba(0,0,0,.4)] absolute z-40 my-14 ml-10 -rotate-12"
+                                    className="w-[220px] xl:w-[300px] max-h-[85%] object-contain drop-shadow-[-8px_4px_6px_rgba(0,0,0,.4)] -rotate-12"
                                     />
                                 </div>
                                 </div>
@@ -199,9 +199,9 @@ const Home: React.FC = () => {
                         </Slider>
                     </div>
                 </div>
-                {/* Slider Mobile */}
-                <div className="flex md:hidden container overflow-hidden h-[250px] mt-5 justify-center items-center ">
-                    <div className="container pb-5">
+                {/* Slider Mobile & Tablet */}
+                <div className="block lg:hidden mt-4">
+                    <div className="mx-auto w-full max-w-3xl px-3 sm:px-6">
                         <Slider {...sliderSettings}>
                             {slider.map((data) => (
                             <div key={data.id}>
@@ -209,9 +209,9 @@ const Home: React.FC = () => {
                                 <div
                                 className="
                                     relative
-                                    h-[250px]
-                                    rounded-md
-                                    mx-3 my-10
+                                    h-[240px] sm:h-[300px] md:h-[360px]
+                                    rounded-2xl
+                                    mx-2 my-2
                                     flex items-center justify-center
                                     overflow-hidden
                                 "
@@ -223,14 +223,14 @@ const Home: React.FC = () => {
                                 >
 
                                 {/* TEXT CONTENT */}
-                                <div className="relative z-10 flex flex-col items-center text-center gap-2">
-                                    <h1 className="font-pacifico absolute -top-6 left-2 text-white text-[10px] translate-y-4">
+                                <div className="relative z-10 flex flex-col items-center text-center gap-2 px-4">
+                                    <h1 className="font-pacifico absolute -top-6 left-2 text-white text-[10px] sm:text-xs">
                                     {data.subtitle}
                                     </h1>
-                                    <h1 className="uppercase font-pangolin font-bold text-[39px] text-slate-100 tracking-widest">
+                                    <h1 className="uppercase font-pangolin font-bold text-[34px] sm:text-5xl md:text-6xl text-slate-100 tracking-widest">
                                     {data.title}
                                     </h1>
-                                    <h1 className="absolute text-right font-pangolin -bottom-8 right-2 text-sm text-gray-300 -translate-y-5">
+                                    <h1 className="absolute text-right font-pangolin -bottom-8 right-2 text-sm md:text-base text-gray-300">
                                     {data.title2}
                                     </h1>
                                 </div>
@@ -241,7 +241,7 @@ const Home: React.FC = () => {
                                     alt="Slider Image"
                                     className="
                                     absolute
-                                    w-[220px]
+                                    w-[200px] sm:w-[240px] md:w-[280px]
                                     object-contain
                                     drop-shadow-[-8px_4px_6px_rgba(0,0,0,.4)]
                                     -rotate-12

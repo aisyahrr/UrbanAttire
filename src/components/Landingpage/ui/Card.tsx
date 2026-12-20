@@ -17,9 +17,9 @@ const Card: React.FC<Props> = ({ item }) => {
   return (
     <div
       className="
-        mx-auto w-full
+        mx-auto flex h-full w-full flex-col
         max-w-[190px] sm:max-w-[200px] md:max-w-[230px]
-        rounded-2xl overflow-hidden
+        rounded-xl sm:rounded-2xl overflow-hidden
         shadow bg-white cursor-pointer
         transition-transform duration-200 hover:scale-[1.02]
       "
@@ -29,45 +29,51 @@ const Card: React.FC<Props> = ({ item }) => {
       <img
         src={item.image}
         alt={item.name}
-        className="w-full h-36 sm:h-40 md:h-44 object-cover bg-gray-200"
+        className="w-full h-28 sm:h-40 md:h-44 shrink-0 object-cover bg-gray-200"
       />
 
-      <div className="px-3 py-2 sm:px-4 sm:py-3 bg-gray-100">
-        <h2 className="
-          text-sm sm:text-base
-          font-semibold text-gray-800
-          h-[2.5rem] sm:h-[3rem]
-          line-clamp-2
-        ">
+      <div className="flex flex-1 flex-col p-2 sm:px-4 sm:py-3 bg-gray-100">
+        <h2
+          title={item.name}
+          className="
+            truncate
+            text-[11px] leading-4 sm:text-base sm:leading-normal
+            font-semibold text-gray-800
+          "
+        >
           {item.name}
         </h2>
-        <div className="mt-2">
+        <div className="mt-1 sm:mt-2">
           <h3 className="
-            text-sm sm:text-base md:text-lg
+            text-xs sm:text-base md:text-lg
             font-bold text-gray-900
           ">
             Rp. {item.price.toLocaleString("id-ID")}
           </h3>
-          {item.oldPrice && (
-            <span className="text-xs sm:text-sm text-gray-500 line-through">
-              Rp. {item.oldPrice.toLocaleString("id-ID")}
-            </span>
-          )}
+          <div className="flex min-h-[14px] sm:min-h-[20px] flex-wrap items-center gap-x-1 sm:gap-x-2">
+            {item.oldPrice && (
+              <span className="text-[10px] sm:text-sm text-gray-500 line-through">
+                Rp. {item.oldPrice.toLocaleString("id-ID")}
+              </span>
+            )}
 
-          {item.discount && (
-            <span className="text-xs sm:text-sm text-red-600 font-bold ml-2">
-              {item.discount}%
-            </span>
-          )}
+            {item.discount && (
+              <span className="text-[10px] sm:text-sm text-red-600 font-bold">
+                {item.discount}%
+              </span>
+            )}
+          </div>
         </div>
 
-        {(item.rating || item.sold) && (
-          <div className="flex items-center mt-1 text-xs sm:text-sm text-gray-600">
-            <img src={logoUrl} alt="rating icon" className="w-3 h-3 sm:w-4 sm:h-4" />
-            {item.rating && <span className="ml-1 font-semibold">{item.rating}</span>}
-            {item.sold && <span className="ml-1">| {item.sold}rb+ terjual</span>}
-          </div>
-        )}
+        <div className="mt-1 flex min-h-[14px] sm:min-h-[20px] items-center gap-1 min-w-0 text-[10px] sm:text-sm text-gray-600">
+          {(item.rating || item.sold) && (
+            <>
+              <img src={logoUrl} alt="rating icon" className="w-2.5 h-2.5 sm:w-4 sm:h-4 shrink-0" />
+              {item.rating && <span className="font-semibold shrink-0">{item.rating}</span>}
+              {item.sold && <span className="truncate">| {item.sold}rb+ terjual</span>}
+            </>
+          )}
+        </div>
       </div>
     </div>
   );

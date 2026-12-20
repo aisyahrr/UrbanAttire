@@ -14,7 +14,7 @@ const Landingpage: React.FC = () =>{
             <Navbar  />
             <div className="flex flex-col md:flex-row gap-6 overflow-x-hidden"> 
                 {/* Konten utama */}
-                <main className="flex-1">
+                <main className="min-w-0 flex-1">
                     <Outlet />
                 </main>
             </div>

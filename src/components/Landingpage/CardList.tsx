@@ -56,7 +56,7 @@ const CardList: React.FC<CardListProps> = ({
               key={index}
               className="mx-auto w-full max-w-[190px] animate-pulse overflow-hidden rounded-2xl bg-white shadow sm:max-w-[200px] md:max-w-[230px]"
             >
-              <div className="h-36 bg-gray-100 sm:h-40 md:h-44" />
+              <div className="h-28 bg-gray-100 sm:h-40 md:h-44" />
               <div className="space-y-2 p-3">
                 <div className="h-4 w-3/4 rounded bg-gray-100" />
                 <div className="h-4 w-1/2 rounded bg-gray-100" />

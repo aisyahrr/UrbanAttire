@@ -1,4 +1,4 @@
-import { db, initDb } from "./db";
+import { db, initDb } from "./db.js";
 import crypto from "crypto";
 import bcrypt from "bcryptjs";
 

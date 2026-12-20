@@ -1,4 +1,4 @@
-import { db, initDb } from "./db";
+import { db, initDb } from "./db.js";
 
 async function clearShopProducts() {
   console.log("🧹 Deleting products for shop 'centely' / 'Centely'...");

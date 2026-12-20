@@ -4,7 +4,7 @@ import cors from "cors";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import type { InValue } from "@libsql/client";
-import { db, initDb } from "./db";
+import { db, initDb } from "./db.js";
 import crypto from "crypto";
 
 const app = express();

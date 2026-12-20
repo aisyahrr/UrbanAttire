@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import type { Client, InValue } from "@libsql/client";
 import { createClient } from "@libsql/client";
-import { db, initDb } from "./db";
+import { db, initDb } from "./db.js";
 
 const targetUrl = process.env.TURSO_DATABASE_URL;
 const authToken = process.env.TURSO_AUTH_TOKEN;

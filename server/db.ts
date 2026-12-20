@@ -1,4 +1,5 @@
-import { createClient } from "@libsql/client";
+import { createClient as createWebClient } from "@libsql/client/web";
+import type { Client, InStatement, InValue, ResultSet } from "@libsql/client";
 import dotenv from "dotenv";
 
 dotenv.config();
@@ -6,10 +7,36 @@ dotenv.config();
 const url = process.env.TURSO_DATABASE_URL || "file:local.db";
 const authToken = process.env.TURSO_AUTH_TOKEN;
 
-export const db = createClient({
-  url,
-  authToken: authToken,
-});
+let clientPromise: Promise<Client> | null = null;
+
+async function createClient(): Promise<Client> {
+  if (url.startsWith("file:")) {
+    if (process.env.VERCEL) {
+      throw new Error("TURSO_DATABASE_URL belum diset di Vercel. Tambahkan TURSO_DATABASE_URL dan TURSO_AUTH_TOKEN.");
+    }
+    const moduleName = "@libsql/client/node";
+    const { createClient: createNodeClient } = (await import(moduleName)) as typeof import("@libsql/client/node");
+    return createNodeClient({ url, authToken });
+  }
+  return createWebClient({ url, authToken });
+}
+
+function getClient(): Promise<Client> {
+  if (!clientPromise) {
+    clientPromise = createClient();
+  }
+  return clientPromise;
+}
+
+export const db = {
+  async execute(stmt: InStatement | string, args?: InValue[]): Promise<ResultSet> {
+    const client = await getClient();
+    if (typeof stmt === "string") {
+      return client.execute(stmt, args);
+    }
+    return client.execute(stmt);
+  },
+} as unknown as Client;
 
 async function ensureColumn(table: string, column: string, definition: string) {
   const info = await db.execute(`PRAGMA table_info(${table})`);

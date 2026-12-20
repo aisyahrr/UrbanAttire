@@ -40,6 +40,12 @@ type CategoryCode =
     | "GEN"
     | "STY"
     | "MAT";
+const infoBoxes = [
+    { title: "DAFTAR SEKARANG", subtitle: "& DAPATKAN DISKON 10%" },
+    { title: "PENGIRIMAN CEPAT", subtitle: "& TEPAT WAKTU" },
+    { title: "GARANSI KEPUASAN 100%", subtitle: "SEMUA PRODUKNYA ORI" },
+];
+
 const Home: React.FC = () => {
     const [index, setIndex] = useState(0);
     const [products, setProducts] = useState<TCard[]>([]);
@@ -117,11 +123,6 @@ const Home: React.FC = () => {
         pauseOnFocus: true,
     };
 
-    const infoBoxes = [
-        { title: "DAFTAR SEKARANG", subtitle: "& DAPATKAN DISKON 10%" },
-        { title: "PENGIRIMAN CEPAT", subtitle: "& TEPAT WAKTU" },
-        { title: "GARANSI KEPUASAN 100%", subtitle: "SEMUA PRODUKNYA ORI" },
-    ];
     useEffect(() => {
         const interval = setInterval(() => {
         setIndex((prev) => (prev + 1) % infoBoxes.length);
@@ -145,7 +146,7 @@ const Home: React.FC = () => {
                     </div>
 
                     {/* DESKTOP */}
-                    <div className="hidden md:flex justify-center gap-32 py-3">
+                    <div className="hidden flex-wrap justify-center gap-x-10 gap-y-2 px-4 py-3 md:flex lg:gap-x-32">
                         {infoBoxes.map((item, i) => (
                         <div key={i} className="text-center text-xs">
                             <p className="font-semibold">{item.title}</p>

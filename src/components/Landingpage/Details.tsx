@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from "react";
-import { useParams } from "react-router-dom";
+import { useParams, useNavigate } from "react-router-dom";
 import { supabase } from "@/libs/supabase";
 import { FaShoppingCart } from "react-icons/fa";
 import { BsChatSquareText } from "react-icons/bs";
+import toast from "react-hot-toast";
 import { RiShareForwardLine } from "react-icons/ri";
 import { IoMdHeartEmpty } from "react-icons/io";
 import { FiSend } from "react-icons/fi";
@@ -58,6 +59,7 @@ const Details: React.FC = () => {
     const [selectedColor, setSelectedColor] = useState<string | null>(null);
     const [jumlahPesanan, setJumlahPesanan] = useState<number>(1);
     const { id } = useParams<{ id: string }>();
+    const navigate = useNavigate();
     const [product, setProduct] = useState<ProductDetail | null>(null);
     const [loading, setLoading] = useState(true);
     const { addToCart } = useCart();
@@ -113,7 +115,7 @@ const Details: React.FC = () => {
             )
         `)
         .eq("id", id)
-        .single<ProductDetail>();
+        .single();
         console.log("SHOP DATA =>", data?.shop);
 
         if (error || !data) {
@@ -210,6 +212,16 @@ const Details: React.FC = () => {
     });
     };
 
+    const handleBuyNow = () => {
+      if (!product) return;
+      if (!selectedVariant) {
+        toast.error("Silakan pilih ukuran dan warna terlebih dahulu!");
+        return;
+      }
+      handleAddToCart();
+      navigate("/checkout");
+    };
+
 
 
     if (loading) return <p className="text-center mt-10">Loading...</p>;
@@ -218,38 +230,38 @@ const Details: React.FC = () => {
 return (
     <div className="w-full max-w-[1280px] mx-auto px-3 md:px-4">
         {/*Grid 1*/}
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-x-12 space-y-1.5 justify-center">
+            <div className="grid grid-cols-1 justify-center gap-x-6 gap-y-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-x-8">
                 {/* Foto Produk */}
-                <div className="col-span-1 mt-3">
-                    <div className="relative border-3 border-gray-300 rounded-sm  md:h-[500px] p-3">
-                        <div className="flex justify-center items-center p-1 h-64 md:h-72">
+                <div className="col-span-1 mt-3 min-w-0 md:col-span-1">
+                    <div className="relative rounded-2xl border border-gray-100 p-3 shadow-sm">
+                        <div className="flex h-64 items-center justify-center p-1 sm:h-72 md:h-[340px] lg:h-72">
                             <img
                                 src={product.images[0] ?? "/placeholder.png"}
                                 alt={product.name}
-                                className="w-full h-full object-cover rounded-sm"
+                                className="h-full w-full rounded-xl object-cover"
                             />
                         </div>
-                        <div className="flex gap-2">
-                            <div className="w-[175px] h-[180px]">
+                        <div className="mt-2 grid grid-cols-2 gap-2">
+                            <div className="h-28 overflow-hidden rounded-xl sm:h-36 md:h-40">
                             <img
                                 src={product.images[1] ?? "/placeholder.png"}
                                 alt="Product image 2"
-                                className="w-full h-full object-cover rounded-md"
+                                className="h-full w-full object-cover"
                             />
                             </div>
 
-                            <div className="w-[175px] h-[180px]">
+                            <div className="h-28 overflow-hidden rounded-xl sm:h-36 md:h-40">
                             <img
                                 src={product.images[2] ?? "/placeholder.png"}
                                 alt="Product image 3"
-                                className="w-full h-full object-cover rounded-md"
+                                className="h-full w-full object-cover"
                             />
                             </div>
                         </div>
                     </div>
                 </div>
                 {/* Detail Produk */}
-                <div className="col-span-1 justify-center">
+                <div className="col-span-1 min-w-0 justify-center">
                     <h1 className="text-lg sm:text-xl md:text-2xl font-semibold">{product.name}</h1>
                     <p className="text-gray-600">
                         Terjual 0 | ⭐ 0 (0 Rating)
@@ -267,7 +279,7 @@ return (
 
                     <div className="mt-3 md:mt-7  border-gray-400 py-3">
                         <hr className="w-full border-t border-gray-400" />
-                        <div className="flex gap-6 sm:gap-10 justify-center items-center my-2">
+                        <div className="my-2 flex flex-wrap items-center justify-center gap-x-6 gap-y-1 sm:gap-x-10">
                         <p className="font-semibold text-sm sm:text-base">Info Produk</p>
                         <p className="font-semibold text-sm sm:text-base">Ulasan</p>
                         <p className="font-semibold text-sm sm:text-base">Diskusi</p>
@@ -282,8 +294,8 @@ return (
                                 </p>
                             </div>
                         <hr className="w-full border-t border-gray-400" />
-                        <div className="flex justify-between items-center my-4">
-                            <div className="flex gap-5 justify-center items-center">
+                        <div className="my-4 flex flex-wrap justify-between items-center gap-3">
+                            <div className="flex min-w-0 items-center justify-center gap-3 sm:gap-5">
                                 <img
                                 src={product.shop?.logo || "/placeholder.png"}
                                 alt=""
@@ -379,7 +391,7 @@ return (
                 </div>
                 {/* Detail Produk */}
                 {/* Pilihan dan Checkout */}
-                <div className="col-span-1 pr-5 justify-center">
+                <div className="col-span-1 min-w-0 justify-center md:col-span-2 lg:col-span-1 lg:pr-5">
                     <div className="relative">
                         <p className="font-semibold text-sm sm:text-base">
                         Pilih Ukuran
@@ -433,18 +445,13 @@ return (
                         })}
                         </div>
                     </div>
-                    <div className="w-full flex md:justify-start">
-                        <div className="relative w-fit h-auto">
-                            <div className="  border-2 border-gray-300
-                                mt-4 sm:mt-5
-                                p-3 rounded-lg
-                                w-full max-w-[400px]">
+                    <div className="flex w-full md:justify-start">
+                        <div className="relative h-auto w-full">
+                            <div className="mt-4 w-full max-w-[400px] rounded-lg border-2 border-gray-300 p-3 sm:mt-5 sm:p-4">
                                 <p className="font-semibold text-sm sm:text-base">Atur Jumlah Pemesanan</p>
                                 {/* tombol menambah pesanan */}
-                                <div className=" flex items-center mt-4">
-                                    <div className="flex items-center justify-center
-                                    p-2 h-9 sm:h-10 w-28 sm:w-32
-                                    border-2 border-gray-300 rounded-lg">
+                                <div className="mt-4 flex flex-wrap items-center gap-3">
+                                    <div className="flex h-9 sm:h-10 w-28 sm:w-32 shrink-0 items-center justify-center rounded-lg border-2 border-gray-300 p-2">
                                         <button
                                             className="flex justify-center items-center
                                             h-5 w-5 sm:h-6 sm:w-6
@@ -458,7 +465,7 @@ return (
                                             type="text"
                                             value={jumlahPesanan}
                                             readOnly
-                                            className="w-16 text-center "
+                                            className="w-16 min-w-0 flex-1 text-center"
                                         />
                                         <button
                                             className="flex justify-center items-center
@@ -470,7 +477,7 @@ return (
                                             +
                                         </button>
                                     </div>
-                                    <p className="ml-3 text-xs sm:text-sm">
+                                    <p className="text-xs sm:text-sm">
                                     Stok : 
                                     <span className="font-bold"> {product.stock}</span>
                                     </p>
@@ -481,8 +488,10 @@ return (
                                     Rp. {subTotal.toLocaleString("id-ID")}
                                 </span>
                                 </p>
-                                <div className="mt-4 flex gap-2 sm:gap-3">
-                                    <button className="
+                                <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:gap-3">
+                                    <button
+                                        onClick={handleBuyNow}
+                                        className="
                                         border px-3 sm:px-4 py-2
                                         rounded-lg w-full sm:w-36
                                         text-sm sm:text-base
@@ -537,14 +546,14 @@ return (
             </div>
             {/* Pilihan dan Checkout */}
             {/*Ulasan Pribadi*/}
-            <div className="flex gap-4">
-                <div className="w-full md:w-2/3">
+            <div className="mt-6 w-full">
+                <div className="w-full">
 
-                    <hr className="w-full border-t border-gray-400" />
+                    <hr className="mt-4 w-full border-t border-gray-400" />
                     <p className="py-3 font-bold text-sm sm:text-base">Ulasan Pembeli</p>
                     
-                    <div className="flex h-auto shadow-md p-4 rounded-lg">
-                        <div className="flex gap-2 items-center">
+                    <div className="flex h-auto flex-col gap-3 rounded-lg p-4 shadow-md sm:flex-row sm:items-center sm:gap-6">
+                        <div className="flex shrink-0 items-center gap-2">
                         <div>
                             <div className="flex items-center">
                             <span className="text-yellow-500 text-lg sm:text-xl">⭐</span>
@@ -562,7 +571,7 @@ return (
                         </div>
                         </div>
                         <div className="
-                        grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3
+                        grid min-w-0 flex-1 grid-cols-2 md:grid-cols-3
                         gap-2 p-2 sm:p-3
                         text-xs sm:text-sm
                         ">
@@ -577,14 +586,14 @@ return (
                     {/*review text*/}
                     <div className="mt-4">
                         {reviews.map((review, index) => (
-                            <div key={index} className="flex items-start gap-5 p-4 border-b border-b-gray-200">
+                            <div key={index} className="flex items-start gap-3 border-b border-b-gray-200 p-3 sm:gap-5 sm:p-4">
                                 {/* Profile Image */}
                                 <img
                                     src={review.imageProfile}
                                     alt={review.name}
-                                    className="w-12 h-12 rounded-full object-cover"
+                                    className="h-10 w-10 shrink-0 rounded-full object-cover sm:h-12 sm:w-12"
                                 />
-                                <div className="items-center justify-start">
+                                <div className="min-w-0 flex-1 justify-start items-center">
                                     {/* Name & Date */}
                                     <h2 className="font-semibold text-base sm:text-lg pb-1 ">{review.name}</h2>
                                     <p className="text-sm pb-1">⭐⭐⭐⭐⭐</p>
@@ -595,9 +604,9 @@ return (
                                     {/* Ulasan */}
                                     <p className="text-black mt-2 text-justify text-sm sm:text-base">{review.ulasan}</p>
                                     {/* Gambar Ulasan */}
-                                    <div className="flex gap-2 mt-2">
-                                        <img src={review.imageUlasan} alt="" className="w-16 h-16 rounded-md"/>
-                                        <img src={review.imageUlasan2} alt="" className="w-16 h-16 rounded-md"/>
+                                    <div className="mt-2 flex flex-wrap gap-2">
+                                        <img src={review.imageUlasan} alt="" className="h-16 w-16 rounded-md object-cover"/>
+                                        <img src={review.imageUlasan2} alt="" className="h-16 w-16 rounded-md object-cover"/>
                                     </div>
                                     <div className="flex items-center gap-1 mt-3">
                                         <AiTwotoneLike className="h-full w-4"/> <span className="text-gray-600 items-center">{review.like}</span>

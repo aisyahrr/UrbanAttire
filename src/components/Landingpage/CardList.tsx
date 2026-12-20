@@ -7,14 +7,17 @@ type CardListProps = {
   title?: string;
   subtitle?: string;
   loading?: boolean;
-  filterCategory?: string; 
+  filterCategory?: string;
 };
 
+const GRID_CLASS =
+  "grid grid-cols-3 gap-2 px-2 py-4 sm:gap-4 lg:grid-cols-4 xl:grid-cols-6";
 
 const CardList: React.FC<CardListProps> = ({
   data,
   title,
   subtitle,
+  loading,
   filterCategory,
 }) => {
   const [showAll, setShowAll] = useState(false);
@@ -22,52 +25,63 @@ const CardList: React.FC<CardListProps> = ({
   const filteredData =
     !filterCategory || filterCategory === "all"
       ? data
-      : data.filter(item =>
+      : data.filter((item) =>
           item.category.some(
-            c => c.trim().toUpperCase() === filterCategory.toUpperCase()
+            (c) => c.trim().toUpperCase() === filterCategory.toUpperCase()
           )
         );
 
   const displayedData = showAll
     ? filteredData
-    : filteredData.slice(0, 18);
+    : filteredData.slice(0, 12);
 
   return (
-    <div className="container mx-auto px-4">
-    {title && (
-      <h2 className="
-        text-center
-        text-xl sm:text-2xl md:text-3xl
-        font-bold
-        pt-6 sm:pt-8 md:pt-10
-      ">
-        {title}
-      </h2>
-    )}
+    <div className="container mx-auto px-3 sm:px-4">
+      {title && (
+        <h2 className="pt-6 text-center text-xl font-bold sm:pt-8 sm:text-2xl md:pt-10 md:text-3xl">
+          {title}
+        </h2>
+      )}
 
-    {subtitle && (
-      <p className="
-        text-center
-        text-xs sm:text-sm md:text-base
-        text-gray-500
-        mt-1 sm:mt-2
-      ">
-        {subtitle}
-      </p>
-    )}
+      {subtitle && (
+        <p className="mt-1 text-center text-xs text-gray-500 sm:mt-2 sm:text-sm md:text-base">
+          {subtitle}
+        </p>
+      )}
 
+      {loading && data.length === 0 ? (
+        <div className={GRID_CLASS}>
+          {Array.from({ length: 8 }).map((_, index) => (
+            <div
+              key={index}
+              className="mx-auto w-full max-w-[190px] animate-pulse overflow-hidden rounded-2xl bg-white shadow sm:max-w-[200px] md:max-w-[230px]"
+            >
+              <div className="h-36 bg-gray-100 sm:h-40 md:h-44" />
+              <div className="space-y-2 p-3">
+                <div className="h-4 w-3/4 rounded bg-gray-100" />
+                <div className="h-4 w-1/2 rounded bg-gray-100" />
+              </div>
+            </div>
+          ))}
+        </div>
+      ) : displayedData.length === 0 ? (
+        <p className="py-10 text-center text-sm text-gray-500">
+          Produk belum tersedia.
+        </p>
+      ) : (
+        <div className={GRID_CLASS}>
+          {displayedData.map((item) => (
+            <Card key={item.id} item={item} />
+          ))}
+        </div>
+      )}
 
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 py-4 px-2">
-        {displayedData.map(item => (
-          <Card key={item.id} item={item} />
-        ))}
-      </div>
-
-      {filteredData.length > 18 && (
-        <div className="flex justify-center mt-6">
+      {filteredData.length > 12 && (
+        <div className="mt-4 flex justify-center">
           <button
-            onClick={() => setShowAll(prev => !prev)}
-            className="text-sm font-semibold"
+            type="button"
+            onClick={() => setShowAll((prev) => !prev)}
+            className="rounded-xl border border-brandblue/30 px-5 py-2 text-sm font-semibold text-brandblue transition hover:bg-brandblue hover:text-white"
           >
             {showAll ? "Lihat Lebih Sedikit" : "Lihat Semua"}
           </button>

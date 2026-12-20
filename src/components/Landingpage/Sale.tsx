@@ -33,16 +33,16 @@ const Sale: React.FC = () => {
     }, []);
 
     return (
-<div className="w-screen bg-custom py-6">
-  <div className="md:w-[1300px] mx-auto bg-white rounded-lg shadow-xl p-4">
+<div className="w-full bg-custom px-4 py-6 md:px-6">
+  <div className="mx-auto w-full max-w-[1300px] rounded-lg bg-white p-4 shadow-xl md:p-6">
     {/* HEADER */}
     <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-4">
       <div className="flex items-center gap-3">
-        <h2 className="text-xl md:text-2xl font-bold text-brandblue">
+        <h2 className="text-lg font-bold text-brandblue sm:text-xl md:text-2xl">
           Urban Sale
         </h2>
 
-        <div className="flex items-center bg-brandblue text-white px-3 py-1 rounded-lg font-semibold text-xs md:text-sm">
+        <div className="flex items-center rounded-lg bg-brandblue px-2.5 py-1 text-[11px] font-semibold text-white sm:px-3 sm:text-xs md:text-sm">
           {String(timeLeft.hours).padStart(2, "0")} :{" "}
           {String(timeLeft.minutes).padStart(2, "0")} :{" "}
           {String(timeLeft.seconds).padStart(2, "0")}
@@ -69,7 +69,8 @@ const Sale: React.FC = () => {
           key={item.id}
           className="
             snap-start
-            min-w-[150px]
+            min-w-[140px]
+            sm:min-w-[170px]
             md:min-w-[200px]
             bg-white
             shadow
@@ -80,7 +81,7 @@ const Sale: React.FC = () => {
             <img
               src={item.imageUrl}
               alt={item.name}
-              className="w-full h-36 md:h-48 object-cover rounded-t-xl"
+              className="h-32 w-full rounded-t-xl object-cover sm:h-40 md:h-48"
             />
 
             <span
@@ -97,7 +98,7 @@ const Sale: React.FC = () => {
           </div>
 
           <div className="p-2">
-            <p className="text-sm font-semibold">
+            <p className="text-xs font-semibold sm:text-sm">
               Rp {item.price.toLocaleString()}
             </p>
             <p className="text-[10px] text-gray-400 line-through">

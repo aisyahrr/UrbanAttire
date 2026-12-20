@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useParams, useSearchParams, useNavigate } from "react-router-dom";
 import { supabase } from "@/libs/supabase";
 import type { ReactNode } from "react";
 import Breadcrumb from "@/components/DashboardAdmin/components/Breadcrumb";
+import toast from "react-hot-toast";
 
 interface ProductImageRow {
     image_url: string;
@@ -64,6 +65,9 @@ interface Product {
     price: number;
     stock: number;
     code_product: string;
+    old_price: number | null;
+    discount: number | null;
+    is_active: boolean;
     images: string[];
     categories: Category[];
     variants: Variant[];
@@ -73,6 +77,37 @@ const ProductDetails: React.FC = () => {
     const { id } = useParams<{ id: string }>();
     const [product, setProduct] = useState<Product | null>(null);
     const [loading, setLoading] = useState(true);
+    const [searchParams] = useSearchParams();
+    const navigate = useNavigate();
+    const editMode = searchParams.get("edit") === "true";
+    const [editForm, setEditForm] = useState<{
+        name: string;
+        description: string;
+        price: string;
+        old_price: string;
+        discount: string;
+        is_active: boolean;
+    }>({
+        name: "",
+        description: "",
+        price: "",
+        old_price: "",
+        discount: "",
+        is_active: true,
+    });
+
+    useEffect(() => {
+        if (product && editMode) {
+        setEditForm({
+            name: product.name ?? "",
+            description: product.description ?? "",
+            price: String(product.price ?? ""),
+            old_price: String(product.old_price ?? ""),
+            discount: String(product.discount ?? ""),
+            is_active: product.is_active ?? true,
+        });
+        }
+    }, [product, editMode]);
 
     useEffect(() => {
     if (!id) return;
@@ -110,7 +145,7 @@ const ProductDetails: React.FC = () => {
         )
     `)
     .eq("id", id)
-    .single<ProductDetailRow>();
+    .single();
 
         if (error || !data) {
         console.error(error);
@@ -136,6 +171,9 @@ const ProductDetails: React.FC = () => {
         price: data.price,
         stock: totalStock,
         code_product: data.code_product,
+        old_price: data.old_price ?? null,
+        discount: data.discount ?? null,
+        is_active: data.is_active ?? true,
         images,
         categories: data.product_categories.map(pc => ({
             id: pc.category_codes.id,
@@ -158,6 +196,43 @@ const ProductDetails: React.FC = () => {
 
     fetchProduct();
     }, [id]);
+
+    const handleDelete = async () => {
+        if (!window.confirm("Yakin ingin menghapus produk ini?")) return;
+        try {
+        await supabase.from("products").delete().eq("id", id);
+        toast.success("Produk berhasil dihapus");
+        navigate("/product");
+        } catch (err) {
+        console.error(err);
+        toast.error("Gagal menghapus produk");
+        }
+    };
+
+    const handleSaveEdit = async () => {
+        if (!id || !product) return;
+        try {
+        const { error } = await supabase
+            .from("products")
+            .update({
+            name: editForm.name,
+            description: editForm.description,
+            price: Number(editForm.price) || 0,
+            old_price: editForm.old_price ? Number(editForm.old_price) : null,
+            discount: editForm.discount ? Number(editForm.discount) : null,
+            is_active: editForm.is_active,
+            })
+            .eq("id", id);
+
+        if (error) throw error;
+
+        toast.success("Produk berhasil diperbarui");
+        navigate(`/products/details/${id}`);
+        } catch (err) {
+        console.error(err);
+        toast.error("Gagal memperbarui produk");
+        }
+    };
 
     if (loading) return <p className="p-4">Loading...</p>;
     if (!product)
@@ -273,10 +348,97 @@ const ProductDetails: React.FC = () => {
 
                     </table>
                 </div>
-                <div className="flex flex-col gap-2">
-                    <button  className="w-auto bg-primary hover:bg-secondary text-white text-sm py-2 px-4 rounded-md transition duration-200">Edit product</button>
-                    <button  className="w-auto bg-primary hover:bg-secondary text-white text-sm py-2 px-4 rounded-md transition duration-200">Hapus product</button>
+                {editMode ? (
+                <div className="flex flex-col gap-2 w-full">
+                    <div className="grid grid-cols-2 gap-4">
+                    <div>
+                        <label className="block text-sm font-medium mb-1">Nama Produk</label>
+                        <input
+                        value={editForm.name}
+                        onChange={(e) => setEditForm(prev => ({ ...prev, name: e.target.value }))}
+                        className="w-full border rounded-lg px-3 py-2 focus:outline-none focus:ring"
+                        />
+                    </div>
+                    <div>
+                        <label className="block text-sm font-medium mb-1">Harga</label>
+                        <input
+                        type="number"
+                        value={editForm.price}
+                        onChange={(e) => setEditForm(prev => ({ ...prev, price: e.target.value }))}
+                        className="w-full border rounded-lg px-3 py-2 focus:outline-none focus:ring"
+                        />
+                    </div>
+                    </div>
+                    <div>
+                    <label className="block text-sm font-medium mb-1">Deskripsi</label>
+                    <textarea
+                        value={editForm.description}
+                        onChange={(e) => setEditForm(prev => ({ ...prev, description: e.target.value }))}
+                        rows={3}
+                        className="w-full border rounded-lg px-3 py-2 focus:outline-none focus:ring"
+                    />
+                    </div>
+                    <div className="grid grid-cols-3 gap-4">
+                    <div>
+                        <label className="block text-sm font-medium mb-1">Old Price</label>
+                        <input
+                        type="number"
+                        value={editForm.old_price}
+                        onChange={(e) => setEditForm(prev => ({ ...prev, old_price: e.target.value }))}
+                        className="w-full border rounded-lg px-3 py-2 focus:outline-none focus:ring"
+                        />
+                    </div>
+                    <div>
+                        <label className="block text-sm font-medium mb-1">Diskon (%)</label>
+                        <input
+                        type="number"
+                        value={editForm.discount}
+                        onChange={(e) => setEditForm(prev => ({ ...prev, discount: e.target.value }))}
+                        className="w-full border rounded-lg px-3 py-2 focus:outline-none focus:ring"
+                        />
+                    </div>
+                    <div className="flex items-end">
+                        <label className="flex items-center gap-2">
+                        <input
+                            type="checkbox"
+                            checked={editForm.is_active}
+                            onChange={(e) => setEditForm(prev => ({ ...prev, is_active: e.target.checked }))}
+                        />
+                        Aktif
+                        </label>
+                    </div>
+                    </div>
+                    <div className="flex justify-end gap-2">
+                    <button
+                        onClick={() => navigate(`/products/details/${id}`)}
+                        className="w-auto bg-gray-200 hover:bg-gray-300 text-gray-800 text-sm py-2 px-4 rounded-md transition duration-200"
+                    >
+                        Batal
+                    </button>
+                    <button
+                        onClick={handleSaveEdit}
+                        className="w-auto bg-primary hover:bg-secondary text-white text-sm py-2 px-4 rounded-md transition duration-200"
+                    >
+                        Simpan Perubahan
+                    </button>
+                    </div>
                 </div>
+                ) : (
+                <div className="flex flex-col gap-2">
+                    <button
+                    onClick={() => navigate(`/products/details/${id}?edit=true`)}
+                    className="w-auto bg-primary hover:bg-secondary text-white text-sm py-2 px-4 rounded-md transition duration-200"
+                    >
+                    Edit product
+                    </button>
+                    <button
+                    onClick={handleDelete}
+                    className="w-auto bg-red-600 hover:bg-red-700 text-white text-sm py-2 px-4 rounded-md transition duration-200"
+                    >
+                    Hapus product
+                    </button>
+                </div>
+                )}
             </div>
         </div>
         </div>

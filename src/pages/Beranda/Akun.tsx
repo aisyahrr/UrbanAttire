@@ -1,27 +1,45 @@
-import { useState } from "react";
-import ProfileHeader from "./tabs/ProfileHeader";
+import { useSearchParams } from "react-router-dom";
 import type { AccountTab } from "@/types/types";
-import Biodata from "./tabs/Biodata";
+import Overview from "./sections/Overview";
+import Orders from "./sections/Orders";
+import Wishlist from "./sections/Wishlist";
+import Vouchers from "./sections/Vouchers";
+import Addresses from "./sections/Addresses";
+import ProfileSecurity from "./sections/ProfileSecurity";
+
+const VALID_TABS: AccountTab[] = [
+  "ringkasan",
+  "pesanan",
+  "wishlist",
+  "voucher",
+  "alamat",
+  "profil",
+];
 
 const AccountPage = () => {
-    const [activeTab, setActiveTab] =
-        useState<AccountTab>("biodata");
+  const [searchParams, setSearchParams] = useSearchParams();
+  const rawTab = searchParams.get("tab") as AccountTab | null;
+  const activeTab: AccountTab =
+    rawTab && VALID_TABS.includes(rawTab) ? rawTab : "ringkasan";
 
-    return (
-        <div className="space-y-6">
-            <ProfileHeader
-                activeTab={activeTab}
-                onChangeTab={setActiveTab}
-            />
+  const setActiveTab = (tab: AccountTab) => {
+    if (tab === "ringkasan") {
+      setSearchParams({});
+    } else {
+      setSearchParams({ tab });
+    }
+  };
 
-            <div className="bg-white rounded-xl border shadow-sm border-[#919191]/25 p-6 ">
-                {activeTab === "biodata" && <Biodata/>}
-                {activeTab === "address" && <div>Alamat</div>}
-                {activeTab === "payment" && <div>Pembayaran</div>}
-                {activeTab === "security" && <div>Keamanan</div>}
-            </div>
-        </div>
-    );
+  return (
+    <div className="pb-10">
+      {activeTab === "ringkasan" && <Overview onNavigate={setActiveTab} />}
+      {activeTab === "pesanan" && <Orders />}
+      {activeTab === "wishlist" && <Wishlist />}
+      {activeTab === "voucher" && <Vouchers />}
+      {activeTab === "alamat" && <Addresses />}
+      {activeTab === "profil" && <ProfileSecurity />}
+    </div>
+  );
 };
 
 export default AccountPage;

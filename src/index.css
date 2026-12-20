@@ -18,6 +18,12 @@
   --font-playfair: "Playfair", serif;
   --font-poppins: "Poppins", sans-serif;
 }
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
 @layer utilities {
   .container {
     margin-left: auto;

@@ -4,10 +4,12 @@ export type TMenuLink ={
     path: string;
 }
 export type AccountTab =
-  | "biodata"
-  | "address"
-  | "payment"
-  | "security";
+  | "ringkasan"
+  | "pesanan"
+  | "wishlist"
+  | "voucher"
+  | "alamat"
+  | "profil";
 
 export type TSlider ={
     id: number;

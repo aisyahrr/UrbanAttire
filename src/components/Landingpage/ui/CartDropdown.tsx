@@ -1,6 +1,8 @@
 import { useCart } from "@/context/CartContext";
+import { useNavigate } from "react-router-dom";
 
 const CartDropdown = () => {
+    const navigate = useNavigate();
     const { cart, removeFromCart, toggleSelect } = useCart();
 
     const selectedItems = cart.filter(i => i.selected);
@@ -74,6 +76,7 @@ const CartDropdown = () => {
 
             <button
             disabled={selectedItems.length === 0}
+            onClick={() => navigate("/checkout")}
             className="w-full bg-brandblue text-white py-2 rounded-lg disabled:opacity-50"
             >
             Checkout

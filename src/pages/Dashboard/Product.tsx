@@ -63,9 +63,7 @@ const Products: React.FC = () => {
         discount: "",
         category: "",
     });
-    // product
-    useEffect(() => {
-    const fetchProducts = async () => {
+    const loadProducts = async () => {
         setLoading(true);
 
         const { data: authData, error: authError } =
@@ -136,7 +134,9 @@ const Products: React.FC = () => {
         setLoading(false);
     };
 
-    fetchProducts();
+    // product
+    useEffect(() => {
+        loadProducts();
     }, []);
     // category → product type
     const CATEGORY_CODE_TO_PRODUCT_TYPE: Record<ProductDimension, ProductType> =
@@ -227,6 +227,21 @@ const Products: React.FC = () => {
             .from("products")
             .delete()
             .eq("id", productId);
+    };
+
+    const deleteProduct = async (productId: string) => {
+        if (!window.confirm("Yakin ingin menghapus produk ini?")) return;
+        try {
+        await supabase
+            .from("products")
+            .delete()
+            .eq("id", productId);
+        toast.success("Produk berhasil dihapus");
+        await loadProducts();
+        } catch (err) {
+        console.error(err);
+        toast.error("Gagal menghapus produk");
+        }
     };
     // const normalizedCategories = Array.from(
     //     new Set(categories.map(c => c.trim().toLowerCase()))
@@ -400,6 +415,7 @@ const Products: React.FC = () => {
         });
 
         toast.success("Product berhasil ditambahkan");
+        await loadProducts();
     } catch (err) {
         console.error(err);
         toast.error("Terjadi error saat submit product");
@@ -543,15 +559,32 @@ const Products: React.FC = () => {
                         currency: "IDR",
                         })}
                     </p>
-                    <p className="text-sm text-black mb-4">
-                    Stock: {p.total_stock}
-                    </p>
-                    <Link
-                        to={`/products/details/${p.id}`}
-                        className="w-auto bg-primary hover:bg-secondary text-white text-sm py-2 px-4 rounded-md transition duration-200"
-                        >
-                        Detail Product
-                    </Link>
+        <p className="text-sm text-black mb-4">
+        Stock: {p.total_stock}
+        </p>
+        <div className="flex gap-2 mt-3">
+        <Link
+            to={`/products/details/${p.id}`}
+            className="flex-1 bg-primary hover:bg-secondary text-white text-xs py-1.5 px-3 rounded-md transition duration-200 text-center"
+            >
+            Detail
+        </Link>
+        <button
+            onClick={(e) => {
+            e.stopPropagation();
+            deleteProduct(p.id);
+            }}
+            className="flex-1 bg-red-600 hover:bg-red-700 text-white text-xs py-1.5 px-3 rounded-md transition duration-200 text-center"
+        >
+            Hapus
+        </button>
+        <Link
+            to={`/products/details/${p.id}?edit=true`}
+            className="flex-1 bg-yellow-600 hover:bg-yellow-700 text-white text-xs py-1.5 px-3 rounded-md transition duration-200 text-center"
+            >
+            Edit
+        </Link>
+        </div>
                 </div>
             );
             })}
@@ -559,8 +592,8 @@ const Products: React.FC = () => {
 
         {/* Modal Add Product */}
         {showAddModal && (
-            <div className="fixed inset-0 bg-[rgba(0,0,0,0.2)] flex items-center justify-center z-50">
-                <div className="bg-gradient-to-b from-white to-primary rounded-lg mx-auto shadow-lg py-6 px-3 w-[460px]  h-[530px]">
+            <div className="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(0,0,0,0.2)] p-4">
+                <div className="mx-auto h-auto max-h-[90vh] w-full max-w-[460px] overflow-y-auto rounded-lg bg-gradient-to-b from-white to-primary px-3 py-5 shadow-lg sm:h-[530px] sm:max-h-[90vh] sm:py-6">
                     <div className="flex justify-between items-center mb-4 border-b border-borderGray py-2">
                     <h2 className="text-xl font-semibold text-primary">
                         Add Product
@@ -573,7 +606,7 @@ const Products: React.FC = () => {
                     </button>
                     </div>
                     <form onSubmit={handleSubmit}>
-                        <div className="flex flex-col gap-3 overflow-y-auto scrollbar-hide max-h-[350px]">
+                        <div className="scrollbar-hide flex max-h-[60vh] flex-col gap-3 overflow-y-auto sm:max-h-[350px]">
                             {/* PRODUCT NAME */}
                             <div className="flex flex-col">
                                 <label>Product Name</label>

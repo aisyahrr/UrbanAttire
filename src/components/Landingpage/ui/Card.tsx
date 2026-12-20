@@ -17,7 +17,7 @@ const Card: React.FC<Props> = ({ item }) => {
   return (
     <div
       className="
-        w-full
+        mx-auto w-full
         max-w-[190px] sm:max-w-[200px] md:max-w-[230px]
         rounded-2xl overflow-hidden
         shadow bg-white cursor-pointer
@@ -34,7 +34,7 @@ const Card: React.FC<Props> = ({ item }) => {
 
       <div className="px-3 py-2 sm:px-4 sm:py-3 bg-gray-100">
         <h2 className="
-          text-sm sm:text-base md:text-lg
+          text-sm sm:text-base
           font-semibold text-gray-800
           h-[2.5rem] sm:h-[3rem]
           line-clamp-2
@@ -43,7 +43,7 @@ const Card: React.FC<Props> = ({ item }) => {
         </h2>
         <div className="mt-2">
           <h3 className="
-            text-base sm:text-lg md:text-xl
+            text-sm sm:text-base md:text-lg
             font-bold text-gray-900
           ">
             Rp. {item.price.toLocaleString("id-ID")}

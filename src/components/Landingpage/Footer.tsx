@@ -1,10 +1,10 @@
 import React from "react";
 const Footer: React.FC = () => {
     return(
-    <footer className="mt-10 bg-slate-200 w-full h-auto lg:py-10 py-5">
-        <div className="grid grid-cols-2 lg:grid-cols-5 gap-4 w-full p-3 lg:mx-10">
+    <footer className="mt-10 w-full bg-slate-200 py-5 lg:py-10">
+        <div className="mx-auto grid w-full max-w-7xl grid-cols-2 gap-x-6 gap-y-8 px-4 sm:px-6 lg:grid-cols-5 lg:px-10">
             {/* Hubungi Kami */}
-            <div className="flex flex-col gap-4">
+            <div className="col-span-2 flex min-w-0 flex-col gap-4 break-words lg:col-span-1">
               <h1 className="font-sans font-bold">Hubungi Kami</h1>
               <div>
                 <h2 className="font-sans font-bold">Jam Operasional</h2>
@@ -30,7 +30,7 @@ const Footer: React.FC = () => {
             </div>
 
             {/* Shopping With Urban Attire */}
-            <div className="flex flex-col gap-4">
+            <div className="flex min-w-0 flex-col gap-4 break-words">
               <h1 className="font-sans font-bold ">Shopping With Urban Attire </h1>
               <div>
                 <p className="font-normal">Size Guide</p>
@@ -39,7 +39,7 @@ const Footer: React.FC = () => {
             </div>
 
             {/* Customer Care */}
-            <div className="flex flex-col gap-4">
+            <div className="flex min-w-0 flex-col gap-4 break-words">
               <h1 className="font-sans font-bold">Customer Care</h1>
               <div>
                 <p className="font-normal">Delivery & Returns</p>
@@ -51,7 +51,7 @@ const Footer: React.FC = () => {
             </div>
 
             {/* Information */}
-            <div className="flex flex-col gap-4">
+            <div className="flex min-w-0 flex-col gap-4 break-words">
               <h1 className="font-sans font-bold">Information</h1>
               <div>
                 <p className="font-normal">Career</p>
@@ -61,7 +61,7 @@ const Footer: React.FC = () => {
             </div>
 
             {/* Legal */}
-            <div className="flex flex-col gap-4">
+            <div className="flex min-w-0 flex-col gap-4 break-words">
               <h1 className="font-sans font-bold">Legal</h1>
               <div>
                 <p className="font-normal">Term & Conditions</p>
@@ -69,9 +69,9 @@ const Footer: React.FC = () => {
               </div>
             </div>
           </div>
-          <h1 className="justify-center text-center items-center font-sans text-slate-400">
-            Copyright © 2024 Urban Attire All rights reserved.
-          </h1>
+          <p className="mt-6 px-4 text-center font-sans text-xs text-slate-500 sm:text-sm">
+            Copyright © 2024 Urban Attire. All rights reserved.
+          </p>
     </footer>
     );
 };

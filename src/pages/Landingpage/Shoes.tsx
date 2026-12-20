@@ -129,115 +129,87 @@ const Shoes: React.FC = () =>{
     return(
     <div>
         <hr className="h-[1px] bg-gray-300 border-0 rounded" />
-        <div className="bg-promo py-3">
-            <div
-                className="
-                overflow-hidden pt-5 md:pt-0
-                h-[255px] sm:h-[500px] md:h-[480px]
-                flex justify-center items-center
-                "
-            >
-                <div className="container pb-8">
-                    <Slider {...sliderSettings}>
-                    {promo.map((data, index) => (
-                        <div key={data.id}>
-                        <div
-                            className="grid h-[200px] sm:h-[350px] md:h-[400px] rounded-lg  mx-3 md:mx-10 my-5 md:my-10 grid-cols-2"
-                            style={{
-                            backgroundImage: `url(${data.background || ""})`,
-                            backgroundSize: "cover",
-                            backgroundPosition: "center",
-                            }}
-                        >
-                           {/* INDEX 0 */}
-                            {index === 0 ? (
-                            <>
-                                <div className="flex flex-col justify-center z-10 gap-1 text-left pl-6 sm:pl-12 md:pl-20 text-white">
-                                <h1 className="font-pacifico text-sm sm:text-base">
-                                    {data.subtitle}
-                                </h1>
-                                <h1 className="font-playfair text-2xl md:text-6xl">
-                                    {data.title}
-                                </h1>
-                                <h1 className="text-lg md:text-4xl font-calistoga font-bold">
-                                    {data.title2}
-                                </h1>
-                                </div>
+        <div className="bg-promo py-6">
+            <div className="container mx-auto overflow-hidden px-3 pb-2 sm:px-4">
+                <Slider {...sliderSettings}>
+                {promo.map((data, index) => (
+                    <div key={data.id} className="px-1">
+                    <div
+                        className="grid min-h-[200px] grid-cols-2 items-center overflow-hidden rounded-xl sm:min-h-[280px] md:min-h-[340px] lg:min-h-[380px]"
+                        style={{
+                        backgroundImage: `url(${data.background || ""})`,
+                        backgroundSize: "cover",
+                        backgroundPosition: "center",
+                        }}
+                    >
+                       {/* INDEX 0 */}
+                        {index === 0 ? (
+                        <>
+                            <div className="z-10 flex min-w-0 flex-col justify-center gap-1 pl-4 pr-2 text-left text-white sm:pl-8 md:pl-14 lg:pl-20">
+                            <h1 className="font-pacifico text-[11px] sm:text-sm md:text-base">
+                                {data.subtitle}
+                            </h1>
+                            <h1 className="font-playfair text-xl leading-tight sm:text-3xl md:text-5xl lg:text-6xl">
+                                {data.title}
+                            </h1>
+                            <h1 className="font-calistoga text-sm font-bold sm:text-2xl md:text-3xl lg:text-4xl">
+                                {data.title2}
+                            </h1>
+                            </div>
 
-                                <div className="flex justify-end items-center pr-6 sm:pr-12 md:pr-24">
-                                <img
-                                    src={data.img}
-                                    alt="Promo"
-                                    className="
-                                    w-[220px] sm:w-[280px] md:w-[400px]
-                                    aspect-[4/3]
-                                    object-contain
-                                    drop-shadow-lg
-                                    "
-                                />
-                                </div>
-                            </>
-                            ) : index === 1 ? (
-
-                            <div className="relative flex justify-center items-center col-span-2">
-                                <img
+                            <div className="flex items-center justify-center p-3 sm:p-6 md:p-8">
+                            <img
                                 src={data.img}
                                 alt="Promo"
-                                className="w-[220px] sm:w-[280px] md:w-[400px]
-                                aspect-[4/3]
-                                object-contain
-                                drop-shadow-lg"
-                                />
-                                <button className="absolute bottom-6 sm:bottom-10
-                                    right-6 sm:right-16
-                                    text-xs sm:text-sm font-semibold
-                                    rounded-lg
-                                    bg-black bg-opacity-70
-                                    border border-black border-opacity-20
-                                    px-4 py-2 text-white
-                                    ">
-                                {data.title}
-                                </button>
+                                className="h-auto max-h-[130px] w-auto max-w-full object-contain drop-shadow-lg sm:max-h-[210px] md:max-h-[270px] lg:max-h-[320px]"
+                            />
                             </div>
-                            ) : null}
+                        </>
+                        ) : index === 1 ? (
+                        <div className="relative col-span-2 flex items-center justify-center p-3 sm:p-6">
+                            <img
+                            src={data.img}
+                            alt="Promo"
+                            className="h-auto max-h-[140px] w-auto max-w-[85%] object-contain drop-shadow-lg sm:max-h-[220px] md:max-h-[280px] lg:max-h-[340px]"
+                            />
+                            <button
+                            type="button"
+                            className="absolute bottom-3 right-3 rounded-lg border border-black/20 bg-black/70 px-3 py-1.5 text-[10px] font-semibold text-white sm:bottom-6 sm:right-8 sm:px-4 sm:py-2 sm:text-xs md:bottom-10 md:right-14 md:text-sm"
+                            >
+                            {data.title}
+                            </button>
                         </div>
-                        </div>
-                    ))}
-                    </Slider>
-                    <div className="hidden md:flex justify-center mb-3 items-center px-16 gap-80">
-                    {[
-                        { title: "DAFTAR SEKARANG", subtitle: "& DAPATKAN DISKON 10%" },
-                        { title: "PENGIRIMAN CEPAT", subtitle: "& TEPAT WAKTU" },
-                        {
-                        title: "GARANSI KEPUASAN 100%",
-                        subtitle: "SEMUA PRODUKNYA ORI",
-                        },
-                    ].map((item, idx) => (
-                        <div
-                        key={idx}
-                        className="text-center font-sans text-xs items-center"
-                        >
-                        <p className="font-semibold">{item.title}</p>
-                        <span>{item.subtitle}</span>
-                        </div>
-                    ))}
+                        ) : null}
                     </div>
-                    <div className="md:hidden">
-                    <Slider {...mobileInfoSettings}>
-                        {promoInfo.map((item, idx) => (
-                        <div key={idx}>
-                            <div className="text-center font-sans text-xs px-4">
-                            <p className="font-semibold tracking-wide">
-                                {item.title}
-                            </p>
-                            <span className="text-[11px] text-gray-700">
-                                {item.subtitle}
-                            </span>
-                            </div>
-                        </div>
-                        ))}
-                    </Slider>
                     </div>
+                ))}
+                </Slider>
+                <div className="mt-3 hidden flex-wrap items-center justify-center gap-x-8 gap-y-2 px-2 md:flex lg:gap-x-16 xl:gap-x-28">
+                {promoInfo.map((item, idx) => (
+                    <div
+                    key={idx}
+                    className="text-center font-sans text-xs"
+                    >
+                    <p className="font-semibold">{item.title}</p>
+                    <span>{item.subtitle}</span>
+                    </div>
+                ))}
+                </div>
+                <div className="mt-2 md:hidden">
+                <Slider {...mobileInfoSettings}>
+                    {promoInfo.map((item, idx) => (
+                    <div key={idx}>
+                        <div className="px-4 text-center font-sans text-xs">
+                        <p className="font-semibold tracking-wide">
+                            {item.title}
+                        </p>
+                        <span className="text-[11px] text-gray-700">
+                            {item.subtitle}
+                        </span>
+                        </div>
+                    </div>
+                    ))}
+                </Slider>
                 </div>
             </div>
         </div>

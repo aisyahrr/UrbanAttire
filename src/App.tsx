@@ -9,6 +9,7 @@ import Clotches from './pages/Landingpage/Clotches'
 import Details from './components/Landingpage/Details'
 import { CartProvider } from './context/CartContext';
 import Cart from './pages/Landingpage/Cart';
+import Checkout from './pages/Landingpage/Checkout';
 // dashboard
 import Dashboard from './pages/Dashboard/Dashboard';
 import Product from './pages/Dashboard/Product';
@@ -21,12 +22,13 @@ import Masuk from "./Auth/Login";
 import Register from "./Auth/Registrasi";
 import CreateShop from "./Auth/CreateShop";
 import Shoes from './pages/Landingpage/Shoes';
+import SearchResults from './pages/Landingpage/SearchResults';
 
 
 function App() {
   return (
     <CartProvider>
-      <div className="overflow-hidden w-full">
+      <div className="w-full overflow-x-clip">
         <Toaster position="top-right" />
 
         <Routes>
@@ -35,9 +37,13 @@ function App() {
             <Route path="/" element={<Home />} />
             <Route path="/Clotches" element={<Clotches />} />
             <Route path="/Shoes" element={<Shoes />} />
+            <Route path="/search" element={<SearchResults />} />
             <Route path="/Details/:id" element={<Details />} />
             <Route path="/Cart" element={<Cart />} />
           </Route>
+
+          {/* Checkout - No Navbar */}
+          <Route path="/checkout" element={<Checkout />} />
 
           {/* Dashboard */}
           <Route element={<LayoutDashboard />}>
